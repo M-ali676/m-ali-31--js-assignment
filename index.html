@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fonts-awesome/5.15.1/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap">
+    <title>Weather-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <div class="container">
+        <div class="weather-card">
+            <h1 style="color: green;">
+                World for Weathers
+            </h1>
+            <h3>
+                Weather-App
+            </h3>
+            <input type="text" id="city-input" placeholder="Enter city name">
+<button id="city-input-btn">Get Weather</button>
+
+            <!-- <input type="text" id="city-input" placeholder="Enter city name">
+            <button id="city-input-btn" onclick="weatherFn($('city-input').val())">Get Weather</button> -->
+            <div id="weather-info" class="animate-animated animate-fadeIn">
+                <h3 id="city-name"></h3>
+                <p id="date"></p>
+                <img id="weather-icon" src="data:image/png;base64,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" alt="weather Icon">
+                <p id="temperature"></p>
+                <p id="description"></p>
+                <p id="wind-speed"></p>
+            </div>
+        </div>
+     </div>
+     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+     <script src="https://momentjs.com/downloadsmoment.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
